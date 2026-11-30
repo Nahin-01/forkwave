@@ -165,5 +165,99 @@
 @media(max-width:760px){.book-stage{min-height:0;margin-top:28px}.book-closed-cover{width:min(84vw,350px);height:470px;padding:35px 28px}.book-closed-cover>strong{font-size:35px}.book-open-spread{grid-template-columns:1fr;min-height:0}.book-open-spread:after{display:none}.book-left-page{padding:18px 18px 12px}.book-left-page>img{height:240px;margin:12px 0}.book-left-page>div{display:none}.book-right-page{min-height:350px}.book-turn-leaf{padding:38px 9%}.book-turn-leaf h3{font-size:40px;margin:20px 0 12px}.book-turn-leaf>p{font-size:11px}.book-controls{gap:8px}.book-controls>button{min-width:0;padding:10px 11px;font-size:7px}.book-controls>span{font-size:8px}}
 
 /* Floating capsule navigation */
-.site-nav{position:absolute;top:18px;left:50%;right:auto;width:min(92vw,1260px);transform:translateX(-50%);box-shadow:0 12px 36px rgba(0,0,0,.22)}
-@media(max-width:760px){.site-nav{position:absolute;top:12px;left:50%;right:auto;width:92%;height:54px;transform:translateX(-50%);padding:0 14px}}
+.site-nav{position:relative;top:auto;left:auto;right:auto;width:min(92vw,1260px);margin:18px auto -82px;transform:none;box-shadow:0 12px 36px rgba(0,0,0,.22)}
+@media(max-width:760px){.site-nav{position:relative;top:auto;left:auto;right:auto;width:92%;height:54px;margin:12px auto -66px;transform:none;padding:0 14px}}
+
+/* Separate destinations keep the homepage intact while sharing its design system. */
+main.route-home>.dining,main.route-home>.visit-page,main.route-home>.story-page{display:none!important}
+main.route-our-story>:not(.story-page){display:none!important}
+main.route-menu>:not(.menu-showcase):not(.menu-book):not(.drinks):not(.special){display:none!important}
+main.route-experience>:not(.drinks):not(.moods):not(.cooking){display:none!important}
+main.route-gallery>:not(.dining){display:none!important}
+main.route-contact>:not(.visit-page){display:none!important}
+main.route-reservations>:not(.booking){display:none!important}
+
+.visit-page{min-height:720px;padding:150px 8% 110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:center}
+.visit-copy h2{font:400 clamp(54px,7vw,92px)/.92 var(--serif);letter-spacing:-.065em;margin:24px 0}
+.visit-copy h2 em{font-weight:400;color:var(--lime)}
+.visit-copy>p{max-width:330px;color:#aead9f;font-size:12px;line-height:1.9;margin:0 0 24px}
+.visit-details{min-width:0}
+.visit-photo{height:360px;overflow:hidden;background:#22231c}
+.visit-photo img{width:100%;height:100%;object-fit:cover}
+.visit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:22px;border-top:1px solid var(--line)}
+.visit-info article{display:flex;flex-direction:column;gap:10px}
+.visit-info article>span{font-size:8px;letter-spacing:.15em;color:#8f9084}
+.visit-info article>strong,.visit-info article>a{font:500 12px/1.6 var(--sans);color:var(--cream)}
+@media(max-width:760px){.visit-page{min-height:0;padding:120px 7% 75px;grid-template-columns:1fr;gap:35px}.visit-copy h2{font-size:64px}.visit-photo{height:270px}.visit-info{grid-template-columns:1fr;gap:16px}.visit-info article{gap:5px}}
+
+/* Compact editorial menu lists let the complete 36-item restaurant menu fit in nine leaves. */
+.book-closed-cover{cursor:pointer;transition:filter .28s ease,box-shadow .28s ease}
+.book-closed-cover:hover{filter:brightness(1.08);box-shadow:28px 30px 76px rgba(0,0,0,.55),inset 12px 0 14px rgba(0,0,0,.25)}
+.cover-click-hint{font-size:8px;letter-spacing:.17em;color:var(--lime);opacity:.82}
+.book-left-page,.book-right-page{cursor:pointer}
+.book-left-page{cursor:w-resize}
+.book-right-page{cursor:e-resize}
+.page-click-hint{position:absolute;right:23px;bottom:16px;z-index:5;font-size:7px;font-style:normal;letter-spacing:.15em;color:#838477;opacity:.78;pointer-events:none}
+.book-left-page .page-click-hint{right:24px}
+.book-turn-leaf{padding:30px 7% 40px}
+.book-menu-items{width:100%;max-height:450px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(90,95,62,.35) transparent}
+.book-menu-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(23,24,18,.13)}
+.book-menu-item:last-child{border-bottom:0}
+.book-menu-item h3{font:600 clamp(12px,1.15vw,16px)/1.25 var(--sans);letter-spacing:-.02em;margin:0 0 4px;color:#171812}
+.book-menu-item p{font:400 clamp(8px,.78vw,10px)/1.45 var(--sans);margin:0;color:#66675e}
+.book-menu-item>strong{padding-top:1px;white-space:nowrap;font:700 clamp(10px,.9vw,12px)/1.3 var(--sans);color:#454a2f}
+.book-controls{justify-content:space-between}
+.book-controls>span:last-child{font-size:7px;letter-spacing:.12em;color:#77786d}
+@media(max-width:760px){.book-turn-leaf{padding:28px 7% 36px}.book-menu-items{max-height:390px}.book-menu-item{gap:7px;padding:10px 0}.book-menu-item h3{font-size:12px}.book-menu-item p{font-size:8px}.book-menu-item>strong{font-size:10px}.book-controls>span:last-child{font-size:6px}}
+
+/* Fork Wave story page */
+.story-page{padding:150px 8% 120px;overflow:hidden;background:radial-gradient(ellipse at 5% 15%,rgba(133,141,80,.1),transparent 38%),var(--bg)}
+.story-hero{display:grid;grid-template-columns:1.04fr .96fr;gap:6%;align-items:center;min-height:570px}
+.story-hero-copy{max-width:710px}
+.story-title{font:400 clamp(56px,7vw,100px)/.92 var(--serif);letter-spacing:-.07em;margin:27px 0 24px}
+.story-title em{color:var(--lime);font-weight:400}
+.story-intro{max-width:440px;font-size:clamp(13px,1.2vw,16px);line-height:1.85;color:#b8b7ad}
+.story-image-frame{position:relative;height:clamp(420px,50vw,610px);margin:0;overflow:hidden;background:#24251e}
+.story-image-frame:after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(transparent,rgba(8,9,7,.72));pointer-events:none}
+.story-image-frame img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.story-image-frame:hover img{transform:scale(1.035)}
+.story-image-note{position:absolute;z-index:1;left:24px;right:20px;bottom:22px;font-size:8px;letter-spacing:.18em;color:var(--cream)}
+.story-wave{height:90px;margin:55px 0 44px;overflow:hidden;opacity:.72}
+.story-wave svg{width:100%;height:100%;overflow:visible}
+.story-wave path{fill:none;stroke:rgba(199,214,106,.55);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.story-wave path+path{stroke:rgba(199,214,106,.25)}
+.story-copy-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:10%;padding:30px 5% 65px}
+.story-lead h2{font:400 clamp(36px,4.5vw,61px)/1.04 var(--serif);letter-spacing:-.055em;margin:22px 0}
+.story-lead h2 em{font-weight:400;color:var(--lime)}
+.story-prose p{font-size:clamp(12px,1vw,14px);line-height:1.95;color:#b8b7ad;margin:0 0 20px}
+.story-prose p:first-child{color:var(--cream);font-size:clamp(14px,1.15vw,16px)}
+.story-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:32px 5% 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story-pillar>span{font:italic 14px var(--serif);color:var(--lime)}
+.story-pillar h3{font:400 clamp(20px,2vw,27px) var(--serif);margin:15px 0 8px}
+.story-pillar p{max-width:270px;font-size:10px;line-height:1.8;color:#aead9f;margin:0}
+.story-philosophy{max-width:790px;margin:62px auto 0;text-align:center;font:italic clamp(22px,3.2vw,39px)/1.35 var(--serif);color:var(--lime)}
+.story-philosophy span{display:block;margin-bottom:10px;font:700 8px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#aead9f}
+.story-signoff{text-align:center;padding:80px 0 12px}
+.story-signoff>p{font:italic clamp(24px,3vw,38px) var(--serif);margin:25px 0 13px;color:var(--cream)}
+.story-signoff>strong{font:400 clamp(30px,4vw,52px)/1.1 var(--serif);letter-spacing:-.045em}
+.story-signoff>strong em{color:var(--lime);font-weight:400}
+@media(max-width:760px){.story-page{padding:115px 7% 80px}.story-hero{grid-template-columns:1fr;gap:34px;min-height:0}.story-title{font-size:clamp(48px,12vw,74px);margin:23px 0 18px}.story-image-frame{height:380px}.story-image-note{left:16px;bottom:16px;font-size:7px}.story-wave{height:55px;margin:36px 0 20px}.story-copy-grid{grid-template-columns:1fr;gap:12px;padding:25px 0 42px}.story-lead h2{font-size:44px}.story-prose p{font-size:11px}.story-pillars{grid-template-columns:1fr;gap:24px;padding:27px 0}.story-pillar{display:grid;grid-template-columns:35px 1fr;column-gap:10px}.story-pillar>span{grid-row:span 2}.story-pillar h3{margin:0 0 6px}.story-pillar p{grid-column:2}.story-philosophy{margin-top:42px;font-size:25px}.story-signoff{padding:58px 0 8px}.story-signoff .eyebrow{font-size:7px}}
+
+/* Mouse-wheel and touch scrolling stay inside the dish list, without dragging the scrollbar. */
+.menu-list{overscroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}
+.menu-list:focus-visible{outline:1px solid rgba(199,214,106,.5);outline-offset:4px}
+
+/* Use the supplied Fork Wave mark consistently in the intro, nav, cover, and footer. */
+.intro-mark,.brand-symbol,.closed-cover-monogram{object-fit:contain;padding:3px;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.intro-mark{width:86px;height:86px}
+.brand-symbol{width:37px;height:37px;flex:none}
+.footer-brand .brand-symbol{width:50px;height:50px}
+.closed-cover-monogram{width:88px;height:88px}
+.footer-presenter{display:inline!important;color:#aaa99e}
+.footer-presenter b{margin-left:4px;color:var(--lime);font-weight:700}
+.book-closed-cover,.book-open-spread{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book-open-spread{cursor:grab}
+.book-open-spread:active{cursor:grabbing}
+.menu-list{max-height:none;overflow:visible}
+.menu-row .menu-row-price{font-size:clamp(16px,1.5vw,22px);font-weight:700;color:var(--cream)}
+.menu-feature-copy p{font:600 clamp(20px,1.6vw,24px)/1.2 var(--sans);color:var(--cream);margin:4px 0 0}

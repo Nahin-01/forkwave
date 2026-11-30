@@ -42,29 +42,87 @@ const moods = [
   ["Weekend gathering", "The good kind of going late.", "/images/mood-weekend.webp"]
 ];
 
+const makeMenuItems = (category, images, rows) => rows.map(([name, price, description], index) => ({
+  name, category, description, price: `৳ ${price}`, image: images[index % images.length]
+}));
+
 const menuGroups = {
-  Main: [dishes[6], dishes[3], dishes[4], dishes[0]],
-  Sides: [dishes[2], dishes[5], dishes[1]],
-  Dessert: [
-    { name: "Mango Sticky Rice", category: "Desserts", description: "Warm coconut rice with ripe mango and sesame.", price: "৳ 395", image: "/images/dining-plate.webp" },
-    { name: "Ginger Poached Pear", category: "Desserts", description: "Soft pear, ginger syrup and toasted rice crumble.", price: "৳ 365", image: "/images/hero-bao.webp" },
-    { name: "Jasmine Tea Cake", category: "Desserts", description: "A light tea-scented cake with citrus cream.", price: "৳ 345", image: "/images/dining-prep.webp" }
-  ],
-  Salad: [dishes[2], { name: "Cucumber Sesame Salad", category: "Salad", description: "Cool cucumber, sesame and a bright rice vinegar dressing.", price: "৳ 425", tag: "FRESH", image: "/images/dining-plate.webp" }, dishes[5]],
-  Drink: drinks.map(([number, name, description, image]) => ({ name, category: "Drink", description, price: "৳ 395", tag: "HOUSE POUR", image }))
+  "Appetizers, Wings & Dumplings": makeMenuItems("Appetizers, Wings & Dumplings", ["/images/hero-wontons.webp", "/images/hero-bao.webp", "/images/hero-chicken.webp"], [
+    ["French Fries", 250, "Crispy golden fries"],
+    ["Spicy Potato", 280, "Spiced potato wedges"],
+    ["Peri Peri Chicken Wings (6 pcs)", 280, "6 pcs spicy peri peri wings"],
+    ["Cheesy French Fries", 380, "Golden fries loaded with cheddar and mozzarella cheese"],
+    ["Chicken Gyoza Dumpling", 380, "Pan-seared chicken dumplings"],
+    ["Chicken Siu Mai Dumpling", 390, "Steamed open-top chicken dumplings"],
+    ["Chicken Wonton in Chili Oil (6 pcs)", 390, "6 pcs tender chicken wontons in spicy chili oil"]
+  ]),
+  "Burgers, Shawarma & Meat Boxes": makeMenuItems("Burgers, Shawarma & Meat Boxes", ["/images/hero-chicken.webp", "/images/hero-duck.webp"], [
+    ["Load-Up Meat Box", 390, "Chicken, sausage, wedges, chicken balls, sauce, onion, tomato"],
+    ["Chicken Shawarma (6 pcs)", 490, "6 pcs wrap with marinated chicken, pickle, fries & garlic sauce"],
+    ["Beef Double Decker Burger", 490, "Double beef patty burger"]
+  ]),
+  "Rice, Noodles & Biryani": makeMenuItems("Rice, Noodles & Biryani", ["/images/hero-noodles.webp", "/images/hero-pak-choi.webp"], [
+    ["Egg Fried Rice (1:1)", 190, "Classic egg fried rice"],
+    ["Garlic Rice (1:1)", 230, "Aromatic garlic fried rice"],
+    ["Butter Rice (1:1)", 260, "Rich buttered rice"],
+    ["Chicken Fried Rice (1:1)", 260, "Fried rice with diced chicken"],
+    ["Jira Rice", 280, "Cumin-flavored fragrant rice"],
+    ["Chicken Chowmein (1:1)", 350, "Stir-fried noodles with chicken"],
+    ["Mixed Fried Rice (1:1)", 370, "Fried rice with chicken, prawn, and egg"],
+    ["Mixed Noodles", 430, "Stir-fried noodles with mixed meats and veggies"],
+    ["Chicken Hyderabadi Biryani (1:1)", 480, "Spiced Hyderabadi-style chicken biryani"]
+  ]),
+  "Bento Boxes": makeMenuItems("Bento Boxes", ["/images/dining-plate.webp", "/images/hero-chicken.webp"], [
+    ["Bento Box 1", 650, "Egg fried rice, chicken yakitori, chicken chili onion, satay vegetables, chicken lollipop"],
+    ["Bento Box 2", 950, "Mixed fried rice, beef oyster, chicken teriyaki, chicken karaage, fish tempura, prawn tempura"],
+    ["Bento Box 3", 1150, "Egg fried rice, Nagasaki sizzling, chicken teriyaki, chicken nanban, prawn tempura, vegetable tempura, chicken siu mai, chicken gyoza, fried wonton"]
+  ]),
+  "Arabian & Grilled Platters": makeMenuItems("Arabian & Grilled Platters", ["/images/hero-duck.webp", "/images/hero-chicken.webp", "/images/dining-chef.webp"], [
+    ["Chicken Tawook", 620, "Served with ghee rice and vegetables"],
+    ["Beef Kebab", 700, "4 pcs beef kebab with ghee rice and vegetables"],
+    ["Grilled Chilli Chicken", 770, "Half grilled chicken with ghee rice and vegetables"],
+    ["Mixed Grilled Platter (1:2)", 2099, "Ghee rice, beef tawook 4 pcs, chicken tawook 4 pcs, beef & chicken kebab 2 pcs, half chicken, wings 6 pcs, vegetables"],
+    ["Mixed Grilled Platter (1:4)", 3950, "Ghee rice, beef tawook 8 pcs, chicken tawook 8 pcs, chicken & beef kebab 4 pcs, full chicken, wings 8 pcs, vegetables"]
+  ]),
+  "Beverages, Shakes & Coffee": makeMenuItems("Beverages, Shakes & Coffee", ["/images/drink-yuzu.webp", "/images/drink-lychee.webp", "/images/drink-jasmine.webp"], [
+    ["Iced Americano", 220, "Chilled espresso with water"],
+    ["Iced Latte", 270, "Chilled espresso with milk"],
+    ["Iced Cappuccino", 270, "Chilled espresso with foamed milk"],
+    ["Iced Mocha", 350, "Chilled chocolate espresso drink"],
+    ["Iced Caramel Macchiato", 350, "Chilled caramel espresso with milk"],
+    ["Special Cold Coffee", 370, "House special blended cold coffee"],
+    ["Mocha Frappe", 380, "Ice-blended mocha coffee"],
+    ["Oreo Milkshake", 390, "Creamy Oreo cookie shake"],
+    ["Fork Wave Special Mojito", 395, "Signature refreshing mojito"]
+  ])
 };
 
-const bookPages = [
-  dishes[0], dishes[1], dishes[2], dishes[3], dishes[4], dishes[6],
-  ...menuGroups.Dessert, menuGroups.Drink[0]
-];
+const menuCategoryLabels = {
+  "Appetizers, Wings & Dumplings": "Starters",
+  "Burgers, Shawarma & Meat Boxes": "Burgers",
+  "Rice, Noodles & Biryani": "Rice",
+  "Bento Boxes": "Bento",
+  "Arabian & Grilled Platters": "Grill",
+  "Beverages, Shakes & Coffee": "Drinks"
+};
+const menuShowcaseGroups = Object.fromEntries(Object.entries(menuGroups).map(([category, items]) => [category, items.slice(0, 4)]));
+
+const bookPages = Object.entries(menuGroups).flatMap(([category, items]) => Array.from(
+  { length: Math.ceil(items.length / 5) },
+  (_, index) => ({ category, items: items.slice(index * 5, index * 5 + 5), image: items[index * 5].image, categoryPage: index + 1, categoryPageCount: Math.ceil(items.length / 5) })
+));
+const routeNames = ["our-story", "menu", "experience", "gallery", "contact", "reservations"];
+const routePath = (path) => `/${path}/`;
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+const currentRoute = routeNames.find((route) => currentPath === `/${route}`) ?? "home";
+const menuCategoryNames = Object.keys(menuGroups);
 
 function App() {
   const [introVisible, setIntroVisible] = useState(true);
   const [heroDish, setHeroDish] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
-  const [menuCategory, setMenuCategory] = useState("Main");
-  const [menuDish, setMenuDish] = useState(dishes[6]);
+  const [menuCategory, setMenuCategory] = useState(menuCategoryNames[0]);
+  const [menuDish, setMenuDish] = useState(menuShowcaseGroups[menuCategoryNames[0]][0]);
   const [activeMenuDish, setActiveMenuDish] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
@@ -75,11 +133,14 @@ function App() {
   const [bookDirection, setBookDirection] = useState(1);
   const lenisRef = useRef(null);
   const cookingVideoRef = useRef(null);
+  const bookPointerX = useRef(null);
+  const bookSuppressClick = useRef(false);
+  const bookSuppressTimer = useRef(null);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const introTimer = window.setTimeout(() => setIntroVisible(false), reduced ? 150 : 2600);
-    const lenis = reduced ? null : new Lenis({ duration: 1.05, smoothWheel: true, smoothTouch: false });
+    const lenis = reduced ? null : new Lenis({ duration: 1.05, smoothWheel: true, smoothTouch: false, allowNestedScroll: true });
     lenisRef.current = lenis;
     const syncScroll = () => ScrollTrigger.update();
     const tick = (time) => lenis?.raf(time * 1000);
@@ -143,6 +204,23 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (introVisible || currentRoute !== "our-story" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const storyContext = gsap.context(() => {
+      const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
+      entrance.from(".story-hero .eyebrow", { y: 15, opacity: 0, duration: .55 })
+        .from(".story-title", { clipPath: "inset(0 0 100% 0)", y: 34, duration: 1.05, ease: "power4.out" }, "-=.18")
+        .from(".story-intro", { y: 25, opacity: 0, duration: .7 }, "-=.45")
+        .from(".story-image-frame", { clipPath: "inset(12% 0 0 12%)", scale: 1.08, duration: 1.05 }, "-=.8")
+        .from(".story-image-note", { y: 12, opacity: 0, duration: .5 }, "-=.2");
+      gsap.from(".story-copy-block", { y: 38, opacity: 0, duration: .85, stagger: .16, ease: "power3.out", scrollTrigger: { trigger: ".story-copy-grid", start: "top 80%", once: true } });
+      gsap.from(".story-pillar", { y: 42, opacity: 0, duration: .7, stagger: .13, ease: "power3.out", scrollTrigger: { trigger: ".story-pillars", start: "top 86%", once: true } });
+      gsap.from(".story-signoff", { y: 24, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".story-signoff", start: "top 88%", once: true } });
+      gsap.from(".story-wave path", { strokeDasharray: 1600, strokeDashoffset: 1600, duration: 1.6, stagger: .16, ease: "power2.out", scrollTrigger: { trigger: ".story-wave", start: "top 92%", once: true } });
+    });
+    return () => storyContext.revert();
+  }, [introVisible]);
+
+  useEffect(() => {
     if (introVisible || heroPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const sequence = [0, 1, 2];
     let next = 0;
@@ -172,25 +250,42 @@ function App() {
   const selectCategory = (category) => {
     setMenuCategory(category);
     setActiveMenuDish(0);
-    setMenuDish(menuGroups[category][0]);
-  };
-
-  const selectBookDish = (dish) => {
-    const category = Object.entries(menuGroups).find(([, items]) => items.some((item) => item.name === dish.name))?.[0] ?? "Main courses";
-    setMenuDish(dish);
-    setMenuCategory(category);
-    setActiveMenuDish(0);
-    scrollTo("#menu");
+    setMenuDish(menuShowcaseGroups[category][0]);
   };
 
   const turnBook = (direction) => {
     setBookDirection(direction);
     setBookPage((current) => {
       if (current === 0) return direction > 0 ? 1 : 0;
-      if (current === bookPages.length && direction > 0) return 0;
+      if (current === bookPages.length && direction > 0) return 1;
       if (current === 1 && direction < 0) return 0;
       return Math.max(1, Math.min(bookPages.length, current + direction));
     });
+  };
+
+  const startBookSwipe = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    bookPointerX.current = event.clientX;
+  };
+
+  const endBookSwipe = (event) => {
+    if (bookPointerX.current === null) return;
+    const distance = event.clientX - bookPointerX.current;
+    bookPointerX.current = null;
+    if (Math.abs(distance) < 48) return;
+    bookSuppressClick.current = true;
+    window.clearTimeout(bookSuppressTimer.current);
+    bookSuppressTimer.current = window.setTimeout(() => { bookSuppressClick.current = false; }, 500);
+    turnBook(distance < 0 ? 1 : -1);
+  };
+
+  const clickBookSide = (direction) => {
+    if (bookSuppressClick.current) {
+      bookSuppressClick.current = false;
+      window.clearTimeout(bookSuppressTimer.current);
+      return;
+    }
+    turnBook(direction);
   };
 
   const handleBooking = (event) => {
@@ -204,7 +299,7 @@ function App() {
   };
 
   const activeDish = dishes[heroDish];
-  const categoryDishes = menuGroups[menuCategory];
+  const categoryDishes = menuShowcaseGroups[menuCategory];
   const activeBookEntry = bookPage ? bookPages[bookPage - 1] : bookPages[0];
 
   return (
@@ -215,7 +310,7 @@ function App() {
           <div className="film-grain" />
           <div className="intro-embers" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
           <div className="intro-brand">
-            <span className="intro-mark">F<span>W</span></span>
+            <img className="intro-mark" src="/images/fork-wave-mark.svg" alt="" />
             <span className="intro-wordmark" aria-label="ForkWave">{Array.from("ForkWave").map((letter, index) => <span className="intro-letter" style={{ animationDelay: `${0.14 + index * 0.065}s` }} key={`${letter}-${index}`}>{letter}</span>)}</span>
             <i className="intro-accent" />
             <small>GOOD FOOD. GOOD COMPANY.</small>
@@ -225,15 +320,15 @@ function App() {
       </AnimatePresence>
 
       <header className="site-nav">
-        <a className="brand" href="#home" aria-label="ForkWave home"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a>
+        <a className="brand" href="/" aria-label="ForkWave home"><img className="brand-symbol" src="/images/fork-wave-mark.svg" alt="" /><span>ForkWave<i>.</i></span></a>
         <nav className={mobileOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-          {[["Menu", "#menu"], ["The space", "#dining"], ["Our story", "#kitchen"], ["Find us", "#footer"]].map(([label, href]) => <a key={label} href={href} onClick={() => setMobileOpen(false)}>{label}</a>)}
+          {[["Our story", routePath("our-story")], ["Menu", routePath("menu")], ["The experience", routePath("experience")], ["Gallery", routePath("gallery")], ["Visit us", routePath("contact")]].map(([label, href]) => <a key={label} href={href} onClick={() => setMobileOpen(false)}>{label}</a>)}
         </nav>
-        <a className="nav-book" href="#booking">Book a table <ArrowUpRight size={14} /></a>
+        <a className="nav-book" href={routePath("reservations")}>Reserve <ArrowUpRight size={14} /></a>
         <button className="nav-toggle" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X /> : <MenuIcon />}</button>
       </header>
 
-      <main>
+      <main className={`route-${currentRoute}`}>
         <section className="hero" id="home">
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
           <div className="hero-copy-block">
@@ -244,7 +339,7 @@ function App() {
                 <p className="hero-description">{activeDish.description}</p>
                 <div className="hero-price-row"><strong>{activeDish.price}</strong><span>HOUSE FAVOURITE</span></div>
               </div>
-            <div className="hero-actions"><button className="button button-lime" onClick={() => scrollTo("#menu")}>Explore the menu <ArrowRight size={16} /></button><a className="quiet-link" href="#dining">Discover ForkWave <ArrowDown size={14} /></a></div>
+            <div className="hero-actions"><button className="button button-lime" onClick={() => scrollTo("#menu")}>Explore the menu <ArrowRight size={16} /></button><a className="quiet-link" href={routePath("gallery")}>Discover ForkWave <ArrowDown size={14} /></a></div>
             <div className="hero-selectors" aria-label="Select featured dish">
               {dishes.slice(0, 7).map((dish, index) => <button key={dish.name} onClick={() => { setHeroDish(index); setHeroPaused(true); }} className={heroDish === index ? "hero-selector selected" : "hero-selector"} aria-label={`Show ${dish.name}`} aria-pressed={heroDish === index}><img src={dish.image} alt="" />{heroDish === index && <span />}</button>)}
               <small>0{heroDish + 1} <i>/</i> 07</small>
@@ -268,14 +363,14 @@ function App() {
         <section className="menu-showcase section-dark" id="menu">
           <div className="section-heading reveal-up"><span className="eyebrow"><i /> MADE FOR THE MOMENT</span><h2>A little fire.<br /><em>A lot of flavour.</em></h2><p>From handmade dumplings to the heat of the wok, find your next favourite.</p></div>
           <div className="menu-layout">
-            <nav className="pill-menu" aria-label="Menu categories">{Object.keys(menuGroups).map((category) => <button type="button" className={`pill-menu__item ${menuCategory === category ? "pill-menu__item--active" : ""}`} aria-pressed={menuCategory === category} key={category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
+            <nav className="pill-menu" aria-label="Menu categories">{Object.keys(menuGroups).map((category) => <button type="button" className={`pill-menu__item ${menuCategory === category ? "pill-menu__item--active" : ""}`} aria-pressed={menuCategory === category} key={category} onClick={() => selectCategory(category)}>{menuCategoryLabels[category]}</button>)}</nav>
             <div className="menu-feature image-reveal">
               <AnimatePresence mode="sync" initial={false}><motion.img key={menuDish.image} src={menuDish.image} alt={menuDish.name} loading="eager" fetchPriority="high" decoding="async" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.32, ease: "easeOut" }} /></AnimatePresence>
               <div className="menu-feature-shade" /><span className="menu-feature-number">0{activeMenuDish + 1} <i>/</i> 0{categoryDishes.length}</span>
               <div className="menu-feature-copy"><h3>{menuDish.name}</h3><p>{menuDish.price}</p></div>
             </div>
             <div className="menu-browser">
-              <motion.div layout className="menu-list" id={menuCategory.toLowerCase().replaceAll(" ", "-")}>
+              <motion.div layout className="menu-list" id={menuCategory.toLowerCase().replaceAll(" ", "-")} tabIndex={0} aria-label={`${menuCategoryLabels[menuCategory]} menu items`}>
                 <AnimatePresence initial={false} mode="popLayout">{categoryDishes.map((dish, index) => <motion.article layout className={menuDish.name === dish.name ? "menu-row active" : "menu-row"} key={`${menuCategory}-${dish.name}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.28, delay: index * 0.035, ease: [0.22, 1, 0.36, 1] }}>
                 <button className="menu-row-thumb" onClick={() => { setMenuDish(dish); setActiveMenuDish(index); }} aria-label={`Feature ${dish.name}`}><img src={dish.image} alt="" loading="eager" decoding="async" /></button>
                 <button className="menu-row-info" onClick={() => { setMenuDish(dish); setActiveMenuDish(index); }}><strong>{dish.name}{dish.tag && <em>{dish.tag}</em>}</strong><small>{dish.description}</small></button>
@@ -289,33 +384,35 @@ function App() {
         </section>
 
         <section className="dining section-light" id="dining">
-          <div className="dining-heading reveal-up"><div><span className="eyebrow"><i /> THE FORKWAVE FEELING</span><h2>DINING AT<br /><em>FORKWAVE.</em></h2></div><p>Good food tastes even better<br />when the table is full.</p></div>
+          <div className="dining-heading reveal-up"><div><span className="eyebrow"><i /> GALLERY · UTTARA, DHAKA</span><h2>GOOD FOOD.<br /><em>GOOD COMPANY.</em></h2></div><p>A look inside the moments<br />made around our table.</p></div>
           <div className="dining-gallery">{diningPhotos.map(([number, title, image], index) => <figure className={`dining-panel image-reveal dining-panel-${index + 1}`} key={number}><img src={image} alt={title} loading="lazy" /><figcaption><span>{number}</span><strong>{title}</strong><ArrowUpRight size={16} /></figcaption></figure>)}</div>
           <div className="gallery-foot"><span>MADE FOR LONG LUNCHES & LATE NIGHTS</span><div><i /> DRAG TO EXPLORE</div></div>
         </section>
 
         <section className="menu-book section-dark" id="digital-menu">
-          <div className="book-heading reveal-up"><span className="eyebrow"><i /> SOMETHING GOOD IS INSIDE</span><h2>OPEN THE <em>MENU</em></h2><button className="book-open-button" aria-expanded={bookPage > 0} onClick={() => { if (bookPage === 0) turnBook(1); else { setBookDirection(-1); setBookPage(0); } }}><span>{bookPage > 0 ? "Close the menu" : "Open our menu"}</span><ArrowUpRight size={16} /></button></div>
+          <div className="book-heading reveal-up"><span className="eyebrow"><i /> SOMETHING GOOD IS INSIDE</span><h2>OPEN THE <em>MENU</em></h2></div>
           <div className="book-stage">
             <AnimatePresence mode="wait" initial={false}>
-              {bookPage === 0 ? <motion.div key="closed-cover" className="book-closed-cover" initial={{ opacity: 0, rotateY: -35, scale: .94 }} animate={{ opacity: 1, rotateY: 0, scale: 1 }} exit={{ opacity: 0, rotateY: 35, scale: .94 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
-                <div className="closed-cover-spine" /><span className="closed-cover-brand">FORK<span>WAVE</span></span><span className="closed-cover-monogram">FW</span><strong>Good food.<br /><em>Good company.</em></strong><i>OUR TABLE / DHAKA</i><button onClick={() => turnBook(1)}>OPEN THE MENU <ArrowRight size={15} /></button>
+              {bookPage === 0 ? <motion.div key="closed-cover" className="book-closed-cover" role="button" tabIndex={0} aria-label="Open the ForkWave menu book" onClick={() => clickBookSide(1)} onPointerDown={startBookSwipe} onPointerUp={endBookSwipe} onPointerCancel={() => { bookPointerX.current = null; }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(1); } }} initial={{ opacity: 0, rotateY: -35, scale: .94 }} animate={{ opacity: 1, rotateY: 0, scale: 1 }} exit={{ opacity: 0, rotateY: 35, scale: .94 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
+                <div className="closed-cover-spine" /><span className="closed-cover-brand">FORK<span>WAVE</span></span><img className="closed-cover-monogram" src="/images/fork-wave-mark.svg" alt="Fork Wave logo" /><strong>Good food.<br /><em>Good company.</em></strong><i>UTTARA / DHAKA</i><span className="cover-click-hint">CLICK OR SWIPE TO OPEN</span>
               </motion.div> : <motion.div key="open-book" className="book-open-state" initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .96 }} transition={{ duration: .55, ease: [0.22, 1, 0.36, 1] }}>
-                <div className="book-open-spread">
-                  <div className="book-left-page"><span className="book-page-kicker">FORKWAVE / DHAKA</span><img src={activeBookEntry.image} alt={activeBookEntry.name} loading="eager" decoding="async" /><div><small>FROM OUR KITCHEN · PAGE 0{bookPage}</small><strong>{activeBookEntry.category}</strong></div></div>
-                  <div className="book-right-page" key={bookPage}>
+                <div className="book-open-spread" onPointerDown={startBookSwipe} onPointerUp={endBookSwipe} onPointerCancel={() => { bookPointerX.current = null; }} onDragStart={(event) => event.preventDefault()}>
+                  <div className="book-left-page" role="button" tabIndex={0} aria-label="Turn to previous page" onClick={() => clickBookSide(-1)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(-1); } }}><span className="book-page-kicker">FORK WAVE / UTTARA</span><img src={activeBookEntry.image} alt={`${activeBookEntry.category} menu`} loading="eager" decoding="async" /><div><small>MENU · PAGE {String(bookPage).padStart(2, "0")}</small><strong>{menuCategoryLabels[activeBookEntry.category]}</strong></div><i className="page-click-hint">PREVIOUS</i></div>
+                  <div className="book-right-page" key={bookPage} role="button" tabIndex={0} aria-label={bookPage === bookPages.length ? "Turn to first page" : "Turn to next page"} onClick={() => clickBookSide(1)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(1); } }}>
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div className="book-turn-leaf" key={`page-${bookPage}`} initial={{ opacity: .55, rotateY: bookDirection > 0 ? 78 : -78 }} animate={{ opacity: 1, rotateY: 0 }} exit={{ opacity: .4, rotateY: bookDirection > 0 ? -78 : 78 }} transition={{ duration: .62, ease: [0.22, 1, 0.36, 1] }} style={{ transformOrigin: bookDirection > 0 ? "left center" : "right center" }}>
-                        <span className="book-page-kicker">0{bookPage} / 10 <i>·</i> {activeBookEntry.category}</span><h3>{activeBookEntry.name}</h3><p>{activeBookEntry.description}</p><strong>{activeBookEntry.price}</strong>{activeBookEntry.tag && <em>{activeBookEntry.tag}</em>}
+                        <span className="book-page-kicker">PAGE {String(bookPage).padStart(2, "0")} / {bookPages.length} <i>·</i> {menuCategoryLabels[activeBookEntry.category]}{activeBookEntry.categoryPage > 1 ? " / CONTINUED" : ""}</span>
+                        <div className="book-menu-items">{activeBookEntry.items.map((item) => <article className="book-menu-item" key={item.name}><div><h3>{item.name}</h3><p>{item.description}</p></div><strong>{item.price}</strong></article>)}</div>
                       </motion.div>
                     </AnimatePresence>
+                    <i className="page-click-hint">{bookPage === bookPages.length ? "FIRST PAGE" : "NEXT PAGE"}</i>
                   </div>
                 </div>
-                <div className="book-controls"><button onClick={() => turnBook(-1)} aria-label={bookPage === 1 ? "Return to cover" : "Previous page"}><ArrowRight className="book-prev-icon" size={17} /><span>{bookPage === 1 ? "Cover" : "Previous"}</span></button><span>PAGE {String(bookPage).padStart(2, "0")} <i>/</i> 10</span><button onClick={() => turnBook(1)}><span>{bookPage === 10 ? "Return to cover" : "Turn the page"}</span><ArrowRight size={17} /></button></div>
+                <div className="book-controls"><span>PAGE {String(bookPage).padStart(2, "0")} <i>/</i> {bookPages.length}</span><span>CLICK OR SWIPE TO TURN</span></div>
               </motion.div>}
             </AnimatePresence>
           </div>
-          <p className="book-note">Turn each page to explore the ForkWave menu. The last page returns to the cover.</p>
+          <p className="book-note">Click or swipe the cover to open. Click or swipe across the pages to browse; after the last page, the book returns to page one.</p>
         </section>
 
         <section className="booking section-light" id="booking">
@@ -342,7 +439,7 @@ function App() {
         </section>
 
         <section className="special section-dark">
-          <div className="special-card image-reveal"><div className="special-image"><img src={dishes[0].image} alt="Hand-folded dumplings with dipping sauce" loading="lazy" /></div><div className="special-copy"><span className="eyebrow"><i /> ONLY HERE, FOR A LITTLE WHILE</span><span className="special-label">TODAY'S SPECIAL</span><h2>Hand-folded<br /><em>dim sum.</em></h2><p>Steamed to order, made by hand, and best enjoyed around a full table.</p><strong>৳ 695 <small>/ serving</small></strong><a className="button button-lime" href="#booking">Save me a seat <ArrowRight size={16} /></a></div><div className="special-seal">FRESH<br />DAILY <span>✳</span></div></div>
+          <div className="special-card image-reveal"><div className="special-image"><img src={dishes[0].image} alt="Hand-folded dumplings with dipping sauce" loading="lazy" /></div><div className="special-copy"><span className="eyebrow"><i /> ONLY HERE, FOR A LITTLE WHILE</span><span className="special-label">TODAY'S SPECIAL</span><h2>Hand-folded<br /><em>dim sum.</em></h2><p>Steamed to order, made by hand, and best enjoyed around a full table.</p><strong>৳ 695 <small>/ serving</small></strong><a className="button button-lime" href={routePath("reservations")}>Save me a seat <ArrowRight size={16} /></a></div><div className="special-seal">FRESH<br />DAILY <span>✳</span></div></div>
           <div className="special-ribbon"><span>HAND-FOLDED <i>✳</i> WOK-FIRED <i>✳</i> MADE TO SHARE <i>✳</i></span><span>HAND-FOLDED <i>✳</i> WOK-FIRED <i>✳</i> MADE TO SHARE <i>✳</i></span></div>
         </section>
 
@@ -353,18 +450,51 @@ function App() {
 
         <section className="cooking" id="kitchen">
           <div className="cooking-frame"><div className="cooking-photo"><video ref={cookingVideoRef} className="cooking-video" muted loop playsInline preload="metadata" poster="/images/wok-flames-poster.webp" aria-label="Chef tossing food over a live wok flame"><source src="/videos/wok-flames.mp4" type="video/mp4" /></video></div></div><div className="cooking-overlay" />
-          <div className="cooking-content"><span className="eyebrow cooking-kicker"><i /> A LITTLE HEAT. A LOT OF HEART.</span><h2><span className="cooking-line-a">TWO STATIONS.</span><br /><em className="cooking-line-b">ONE KITCHEN.</em></h2><p className="cooking-description">One flame for the wok. One steady hand for every fold. Every plate leaves our kitchen with a little story in it.</p><a href="#menu" className="quiet-link cooking-cta">Meet the menu <ArrowRight size={15} /></a></div>
+          <div className="cooking-content"><span className="eyebrow cooking-kicker"><i /> A LITTLE HEAT. A LOT OF HEART.</span><h2><span className="cooking-line-a">TWO STATIONS.</span><br /><em className="cooking-line-b">ONE KITCHEN.</em></h2><p className="cooking-description">One flame for the wok. One steady hand for every fold. Every plate leaves our kitchen with a little story in it.</p><a href={routePath("menu")} className="quiet-link cooking-cta">Meet the menu <ArrowRight size={15} /></a></div>
           <div className="cooking-label"><span>FIRE / STEAM / SEASON</span><span>FORKWAVE KITCHEN FILM · 00:10</span></div>
+        </section>
+
+        <section className="story-page" id="story">
+          <div className="story-hero">
+            <div className="story-hero-copy">
+              <span className="eyebrow"><i /> THE STORY OF FORK WAVE · EST. 2020</span>
+              <h1 className="story-title">WHERE EVERY BITE<br /><em>BEGINS A NEW WAVE.</em></h1>
+              <p className="story-intro">At Fork Wave, we believe food is more than something you eat. It’s an experience, a feeling, and a moment worth remembering.</p>
+            </div>
+            <figure className="story-image-frame"><img src="/images/dining-gathering.webp" alt="Friends sharing a meal around the table at Fork Wave" loading="lazy" /><figcaption className="story-image-note">GOOD FOOD. GOOD COMPANY. SINCE 2020.</figcaption></figure>
+          </div>
+          <div className="story-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 62C160 62 160 18 320 18s160 84 320 84 160-84 320-84 160 44 320 44 160-44 160-44"/><path d="M0 82c160 0 160-44 320-44s160 84 320 84 160-84 320-84 160 44 320 44 160-44 160-44"/></svg></div>
+          <div className="story-copy-grid">
+            <div className="story-copy-block story-lead"><span className="eyebrow"><i /> A TABLE FULL OF FLAVOR</span><h2>Many flavors.<br /><em>One warm welcome.</em></h2></div>
+            <div className="story-copy-block story-prose">
+              <p>Born from a passion for great taste and unforgettable experiences, Fork Wave brings together a world of flavors under one roof. From delicious appetizers and juicy burgers to comforting pasta, handcrafted pizzas, flavorful rice dishes, and tempting Arabian specialties, every dish is an invitation to explore something extraordinary.</p>
+              <p>But the experience doesn’t end with food. Our collection of refreshing mojitos, signature mocktails, creamy milkshakes, rich frappes, iced coffees, and fresh juices adds another wave of excitement to every visit.</p>
+              <p>We believe great food should bring people together, turn ordinary moments into special memories, and make every craving worth celebrating.</p>
+              <p>Whether you’re sharing a meal with friends, enjoying a quiet moment, or simply treating yourself to something delicious, Fork Wave is here to make every moment flavorful.</p>
+            </div>
+          </div>
+          <div className="story-pillars">
+            <article className="story-pillar"><span>01</span><h3>Fresh flavors.</h3><p>Carefully prepared, full of character, and made to be enjoyed together.</p></article>
+            <article className="story-pillar"><span>02</span><h3>Bold experiences.</h3><p>A world of tastes and a little sense of discovery in every visit.</p></article>
+            <article className="story-pillar"><span>03</span><h3>Unforgettable moments.</h3><p>Good food that turns an ordinary day into a story worth keeping.</p></article>
+          </div>
+          <p className="story-philosophy"><span>Our philosophy is simple:</span> Fresh flavors. Bold experiences. Unforgettable moments.</p>
+          <div className="story-signoff"><span className="eyebrow"><i /> ESTABLISHED 2020 · UTTARA, DHAKA</span><p>Welcome to Fork Wave.</p><strong>Ride the Wave.<br /><em>Taste the Difference.</em></strong></div>
+        </section>
+
+        <section className="visit-page section-light" id="visit">
+          <div className="visit-copy"><span className="eyebrow"><i /> COME FIND YOUR TABLE</span><h2>MEET US IN<br /><em>UTTARA.</em></h2><p>For the long lunches, the late dinners, and everything delicious in between.</p><a className="button button-lime" href={routePath("reservations")}>Plan your visit <ArrowRight size={16} /></a></div>
+          <div className="visit-details"><div className="visit-photo"><img src="/images/dining-interior.webp" alt="ForkWave restaurant dining room" loading="lazy" /></div><div className="visit-info"><article><span>FIND US</span><strong>Uttara, Dhaka<br />Bangladesh</strong></article><article><span>OPEN DAILY</span><strong>12:00 PM — 11:00 PM</strong></article><article><span>CALL THE RESTAURANT</span><a href="tel:+8801301448866">+880 1301-448866</a></article></div></div>
         </section>
       </main>
 
       <footer className="site-footer" id="footer">
         <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 1440 180" preserveAspectRatio="none"><path d="M0,100 C180,15 260,155 440,90 S710,15 900,90 S1200,150 1440,45" /><path d="M0,125 C180,40 260,180 440,115 S710,40 900,115 S1200,175 1440,70" /><path d="M0,150 C180,65 260,205 440,140 S710,65 900,140 S1200,200 1440,95" /></svg></div>
-        <div className="footer-main"><div className="footer-brand-col"><a className="brand footer-brand" href="#home"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a><p>Ride the wave.<br />Taste the extraordinary.</p><span className="footer-social"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17} /></a><a href="https://www.facebook.com/forkwave" aria-label="Facebook">f</a></span></div>
-          <div className="footer-column"><span className="eyebrow">EXPLORE</span><a href="#menu">The menu</a><a href="#dining">Our space</a><a href="#digital-menu">Digital menu</a><a href="#booking">Book a table</a></div>
-          <div className="footer-column"><span className="eyebrow">COME FIND US</span><p><MapPin size={15} /> Plot 33, Road 15,<br />Rabindra Sarani, Dhaka 1230</p><p><Phone size={14} /> +880 1301-448866</p></div>
-          <div className="footer-column"><span className="eyebrow">WHEN WE'RE HERE</span><p>Every day<br />12:00 PM — 11:00 PM</p><a href="#booking" className="footer-reserve">Find your table <ArrowUpRight size={14} /></a></div>
-        </div><div className="footer-bottom"><span>© 2026 FORKWAVE. ALL RIGHTS RESERVED.</span><span>MADE FOR GOOD TIMES IN DHAKA.</span><a href="#home">BACK TO TOP ↑</a></div>
+        <div className="footer-main"><div className="footer-brand-col"><a className="brand footer-brand" href="/"><img className="brand-symbol" src="/images/fork-wave-mark.svg" alt="" /><span>ForkWave<i>.</i></span></a><p>Ride the wave.<br />Taste the extraordinary.</p><span className="footer-social"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17} /></a><a href="https://www.facebook.com/forkwave" aria-label="Facebook">f</a></span></div>
+          <div className="footer-column"><span className="eyebrow">EXPLORE</span><a href={routePath("our-story")}>Our story</a><a href={routePath("menu")}>The menu</a><a href={routePath("experience")}>The experience</a><a href={routePath("gallery")}>Gallery</a></div>
+          <div className="footer-column"><span className="eyebrow">COME FIND US</span><p><MapPin size={15} /> Uttara, Dhaka,<br />Bangladesh</p><p><Phone size={14} /> +880 1301-448866</p></div>
+          <div className="footer-column"><span className="eyebrow">WHEN WE'RE HERE</span><p>Every day<br />12:00 PM — 11:00 PM</p><a href={routePath("reservations")} className="footer-reserve">Find your table <ArrowUpRight size={14} /></a></div>
+        </div><div className="footer-bottom"><span>© 2026 FORKWAVE. ALL RIGHTS RESERVED.</span><span className="footer-presenter">PRESENTED BY <b>VOYXER</b></span><a href="/">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );

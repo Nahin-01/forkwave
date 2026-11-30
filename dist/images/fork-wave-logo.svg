@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" role="img" aria-labelledby="title">
+  <title id="title">Fork Wave Restaurant</title>
+  <defs>
+    <linearGradient id="gold" x1="80" y1="45" x2="355" y2="355" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7A4"/>
+      <stop offset=".48" stop-color="#F6CE6F"/>
+      <stop offset="1" stop-color="#D9A948"/>
+    </linearGradient>
+    <filter id="shadow" x="55" y="48" width="338" height="356" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#071E1A" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <path fill="#0E463D" d="M0 0h448v448H0z"/>
+  <g stroke="url(#gold)" stroke-linecap="square" stroke-linejoin="round" filter="url(#shadow)">
+    <path stroke-width="11" d="M114 105h59v201h-52V117"/>
+    <path stroke-width="9" d="M197 105v61c0 15 9 24 22 24s22-9 22-24v-61m-22 0v67m22-67v54m-22 37v109"/>
+    <path stroke-width="11" d="M266 105v201m0-105 57-96m-57 96 59 105"/>
+    <path stroke-width="10" d="M122 270h51m-51 36h144"/>
+    <path stroke-width="11" d="M160 252c25-3 44-12 61-34 15-18 26-32 49-35 20-3 34 5 48 19"/>
+  </g>
+  <path fill="url(#gold)" d="M113 318h222v4H113z"/>
+  <text x="224" y="349" fill="url(#gold)" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="2.7" text-anchor="middle">FORK WAVE</text>
+</svg>
