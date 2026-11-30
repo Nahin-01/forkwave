@@ -136,21 +136,18 @@
 .book-closed-cover>strong{font:400 42px/1.08 var(--serif);letter-spacing:-.04em;text-align:center}
 .book-closed-cover>strong em{color:var(--lime);font-weight:400}
 .book-closed-cover>i{font-size:8px;font-style:normal;letter-spacing:.2em;color:#aaa99e}
-.book-closed-cover{cursor:pointer;transition:box-shadow .3s ease,filter .3s ease}
-.book-closed-cover:hover{box-shadow:28px 30px 76px rgba(0,0,0,.56),inset 12px 0 14px rgba(0,0,0,.25);filter:brightness(1.07)}
-.cover-click-hint{font-size:8px;letter-spacing:.17em;color:var(--lime);opacity:.76}
 .book-closed-cover>button{display:flex;align-items:center;gap:12px;border:1px solid rgba(199,214,106,.55);border-radius:999px;padding:13px 17px;background:transparent;color:var(--lime);font-size:9px;letter-spacing:.13em;transition:background .25s,color .25s,transform .25s}
 .book-closed-cover>button:hover{background:var(--lime);color:var(--bg);transform:translateY(-2px)}
 .book-open-state{width:min(100%,1120px);transform-style:preserve-3d}
 .book-open-spread{position:relative;min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:#e9e7df;color:#171812;box-shadow:0 26px 80px rgba(0,0,0,.42);perspective:1500px}
 .book-open-spread:after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:50%;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(15,16,12,.16),rgba(255,255,255,.45),rgba(15,16,12,.13));pointer-events:none}
-.book-left-page{position:relative;min-width:0;padding:30px;display:flex;flex-direction:column;background:#e9e7df;cursor:w-resize}
+.book-left-page{position:relative;min-width:0;padding:30px;display:flex;flex-direction:column;background:#e9e7df}
 .book-page-kicker{font-size:8px;letter-spacing:.18em;color:#737465;text-transform:uppercase}
 .book-left-page>img{width:100%;height:390px;margin:18px 0;object-fit:cover;background:#24251e}
 .book-left-page>div{display:flex;flex-direction:column;gap:7px}
 .book-left-page small{font-size:8px;letter-spacing:.15em;color:#77786d}
 .book-left-page strong{font:italic 18px var(--serif);color:#565a3d}
-.book-right-page{position:relative;min-width:0;overflow:hidden;background:#eeece4;perspective:1300px;cursor:e-resize}
+.book-right-page{position:relative;min-width:0;overflow:hidden;background:#eeece4;perspective:1300px}
 .book-turn-leaf{position:absolute;inset:0;padding:62px 9%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,rgba(20,21,16,.035),transparent 10%),#eeece4;box-shadow:-8px 0 18px rgba(0,0,0,.08);backface-visibility:hidden;transform-style:preserve-3d}
 .book-turn-leaf:after{content:"";position:absolute;inset:25px 8%;z-index:-1;opacity:.14;background:repeating-linear-gradient(to bottom,transparent 0 43px,rgba(23,24,18,.12) 44px)}
 .book-turn-leaf>.book-page-kicker{color:#77796b}
@@ -159,22 +156,14 @@
 .book-turn-leaf>strong{margin-top:15px;font:400 23px var(--serif);color:#454a2f}
 .book-turn-leaf>em{margin-top:14px;padding:7px 11px;border-radius:30px;background:var(--lime);color:#171812;font:700 8px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .book-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:19px}
-.book-controls>span{font-size:9px;letter-spacing:.15em;color:#99998e}
+.book-controls>span{font-size:9px;letter-spacing:.17em;color:#99998e}
 .book-controls>span i{font-style:normal;color:var(--lime);padding:0 5px}
-.page-click-hint{position:absolute;right:25px;bottom:18px;z-index:5;font-size:7px;font-style:normal;letter-spacing:.15em;color:#898a7e;opacity:.8;pointer-events:none}
-.book-left-page .page-click-hint{right:25px}
+.book-controls>button{min-width:115px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(199,214,106,.55);border-radius:999px;padding:11px 14px;background:transparent;color:var(--lime);font-size:8px;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.book-controls>button:hover{background:var(--lime);color:var(--bg)}
+.book-prev-icon{transform:rotate(180deg)}
 .book-note{text-align:center;font-size:9px;color:#88887d;margin:24px 0 0;letter-spacing:.04em}
-@media(max-width:760px){.book-stage{min-height:0;margin-top:28px}.book-closed-cover{width:min(84vw,350px);height:470px;padding:35px 28px}.book-closed-cover>strong{font-size:35px}.book-open-spread{grid-template-columns:1fr;min-height:0}.book-open-spread:after{display:none}.book-left-page{padding:18px 18px 12px}.book-left-page>img{height:240px;margin:12px 0}.book-left-page>div{display:none}.book-right-page{min-height:350px}.book-turn-leaf{padding:38px 9%}.book-turn-leaf h3{font-size:40px;margin:20px 0 12px}.book-turn-leaf>p{font-size:11px}.book-controls{gap:8px}.book-controls>span{font-size:7px}.page-click-hint{right:15px;bottom:12px;font-size:6px}}
+@media(max-width:760px){.book-stage{min-height:0;margin-top:28px}.book-closed-cover{width:min(84vw,350px);height:470px;padding:35px 28px}.book-closed-cover>strong{font-size:35px}.book-open-spread{grid-template-columns:1fr;min-height:0}.book-open-spread:after{display:none}.book-left-page{padding:18px 18px 12px}.book-left-page>img{height:240px;margin:12px 0}.book-left-page>div{display:none}.book-right-page{min-height:350px}.book-turn-leaf{padding:38px 9%}.book-turn-leaf h3{font-size:40px;margin:20px 0 12px}.book-turn-leaf>p{font-size:11px}.book-controls{gap:8px}.book-controls>button{min-width:0;padding:10px 11px;font-size:7px}.book-controls>span{font-size:8px}}
 
 /* Floating capsule navigation */
 .site-nav{position:absolute;top:18px;left:50%;right:auto;width:min(92vw,1260px);transform:translateX(-50%);box-shadow:0 12px 36px rgba(0,0,0,.22)}
 @media(max-width:760px){.site-nav{position:absolute;top:12px;left:50%;right:auto;width:92%;height:54px;transform:translateX(-50%);padding:0 14px}}
-
-/* Dedicated page URLs reuse the same visual system while rendering only the relevant page content. */
-main.route-home>:not(.hero):not(.ticker){display:none!important}
-main.route-our-story>:not(.cooking){display:none!important}
-main.route-menu>:not(.menu-showcase):not(.menu-book):not(.drinks):not(.special){display:none!important}
-main.route-experience>:not(.dining):not(.drinks):not(.moods):not(.cooking){display:none!important}
-main.route-gallery>:not(.dining){display:none!important}
-main.route-contact{display:none}
-main.route-reservations>:not(.booking){display:none!important}

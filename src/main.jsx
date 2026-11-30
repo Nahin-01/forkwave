@@ -59,11 +59,6 @@ const bookPages = [
   ...menuGroups.Dessert, menuGroups.Drink[0]
 ];
 
-const routeNames = ["our-story", "menu", "experience", "gallery", "contact", "reservations"];
-const routePath = (path) => `/${path}/`;
-const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-const currentRoute = routeNames.find((route) => currentPath === `/${route}`) ?? "home";
-
 function App() {
   const [introVisible, setIntroVisible] = useState(true);
   const [heroDish, setHeroDish] = useState(0);
@@ -192,7 +187,7 @@ function App() {
     setBookDirection(direction);
     setBookPage((current) => {
       if (current === 0) return direction > 0 ? 1 : 0;
-      if (current === bookPages.length && direction > 0) return 1;
+      if (current === bookPages.length && direction > 0) return 0;
       if (current === 1 && direction < 0) return 0;
       return Math.max(1, Math.min(bookPages.length, current + direction));
     });
@@ -230,15 +225,15 @@ function App() {
       </AnimatePresence>
 
       <header className="site-nav">
-        <a className="brand" href="/" aria-label="ForkWave home"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a>
+        <a className="brand" href="#home" aria-label="ForkWave home"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a>
         <nav className={mobileOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-          {[["Our story", routePath("our-story")], ["Menu", routePath("menu")], ["The experience", routePath("experience")], ["Gallery", routePath("gallery")], ["Visit us", routePath("contact")]].map(([label, href]) => <a key={label} href={href} onClick={() => setMobileOpen(false)}>{label}</a>)}
+          {[["Menu", "#menu"], ["The space", "#dining"], ["Our story", "#kitchen"], ["Find us", "#footer"]].map(([label, href]) => <a key={label} href={href} onClick={() => setMobileOpen(false)}>{label}</a>)}
         </nav>
-        <a className="nav-book" href={routePath("reservations")}>Reserve <ArrowUpRight size={14} /></a>
+        <a className="nav-book" href="#booking">Book a table <ArrowUpRight size={14} /></a>
         <button className="nav-toggle" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X /> : <MenuIcon />}</button>
       </header>
 
-      <main className={`route-${currentRoute}`}>
+      <main>
         <section className="hero" id="home">
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
           <div className="hero-copy-block">
@@ -249,7 +244,7 @@ function App() {
                 <p className="hero-description">{activeDish.description}</p>
                 <div className="hero-price-row"><strong>{activeDish.price}</strong><span>HOUSE FAVOURITE</span></div>
               </div>
-            <div className="hero-actions"><a className="button button-lime" href={routePath("menu")}>Explore the menu <ArrowRight size={16} /></a><a className="quiet-link" href={routePath("experience")}>Discover ForkWave <ArrowDown size={14} /></a></div>
+            <div className="hero-actions"><button className="button button-lime" onClick={() => scrollTo("#menu")}>Explore the menu <ArrowRight size={16} /></button><a className="quiet-link" href="#dining">Discover ForkWave <ArrowDown size={14} /></a></div>
             <div className="hero-selectors" aria-label="Select featured dish">
               {dishes.slice(0, 7).map((dish, index) => <button key={dish.name} onClick={() => { setHeroDish(index); setHeroPaused(true); }} className={heroDish === index ? "hero-selector selected" : "hero-selector"} aria-label={`Show ${dish.name}`} aria-pressed={heroDish === index}><img src={dish.image} alt="" />{heroDish === index && <span />}</button>)}
               <small>0{heroDish + 1} <i>/</i> 07</small>
@@ -300,28 +295,27 @@ function App() {
         </section>
 
         <section className="menu-book section-dark" id="digital-menu">
-          <div className="book-heading reveal-up"><span className="eyebrow"><i /> SOMETHING GOOD IS INSIDE</span><h2>OPEN THE <em>MENU</em></h2></div>
+          <div className="book-heading reveal-up"><span className="eyebrow"><i /> SOMETHING GOOD IS INSIDE</span><h2>OPEN THE <em>MENU</em></h2><button className="book-open-button" aria-expanded={bookPage > 0} onClick={() => { if (bookPage === 0) turnBook(1); else { setBookDirection(-1); setBookPage(0); } }}><span>{bookPage > 0 ? "Close the menu" : "Open our menu"}</span><ArrowUpRight size={16} /></button></div>
           <div className="book-stage">
             <AnimatePresence mode="wait" initial={false}>
-              {bookPage === 0 ? <motion.div key="closed-cover" className="book-closed-cover" role="button" tabIndex={0} aria-label="Open the ForkWave menu book" onClick={() => turnBook(1)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(1); } }} initial={{ opacity: 0, rotateY: -35, scale: .94 }} animate={{ opacity: 1, rotateY: 0, scale: 1 }} exit={{ opacity: 0, rotateY: 35, scale: .94 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
-                <div className="closed-cover-spine" /><span className="closed-cover-brand">FORK<span>WAVE</span></span><span className="closed-cover-monogram">FW</span><strong>Good food.<br /><em>Good company.</em></strong><i>OUR TABLE / DHAKA</i><span className="cover-click-hint">CLICK TO OPEN</span>
+              {bookPage === 0 ? <motion.div key="closed-cover" className="book-closed-cover" initial={{ opacity: 0, rotateY: -35, scale: .94 }} animate={{ opacity: 1, rotateY: 0, scale: 1 }} exit={{ opacity: 0, rotateY: 35, scale: .94 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
+                <div className="closed-cover-spine" /><span className="closed-cover-brand">FORK<span>WAVE</span></span><span className="closed-cover-monogram">FW</span><strong>Good food.<br /><em>Good company.</em></strong><i>OUR TABLE / DHAKA</i><button onClick={() => turnBook(1)}>OPEN THE MENU <ArrowRight size={15} /></button>
               </motion.div> : <motion.div key="open-book" className="book-open-state" initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .96 }} transition={{ duration: .55, ease: [0.22, 1, 0.36, 1] }}>
                 <div className="book-open-spread">
-                  <div className="book-left-page" role="button" tabIndex={0} aria-label="Turn to the previous page" onClick={() => turnBook(-1)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(-1); } }}><span className="book-page-kicker">FORKWAVE / DHAKA</span><img src={activeBookEntry.image} alt={activeBookEntry.name} loading="eager" decoding="async" /><div><small>FROM OUR KITCHEN · PAGE {String(bookPage).padStart(2, "0")}</small><strong>{activeBookEntry.category}</strong></div><i className="page-click-hint">PREVIOUS</i></div>
-                  <div className="book-right-page" key={bookPage} role="button" tabIndex={0} aria-label={bookPage === 10 ? "Turn to the first page" : "Turn to the next page"} onClick={() => turnBook(1)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); turnBook(1); } }}>
+                  <div className="book-left-page"><span className="book-page-kicker">FORKWAVE / DHAKA</span><img src={activeBookEntry.image} alt={activeBookEntry.name} loading="eager" decoding="async" /><div><small>FROM OUR KITCHEN · PAGE 0{bookPage}</small><strong>{activeBookEntry.category}</strong></div></div>
+                  <div className="book-right-page" key={bookPage}>
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div className="book-turn-leaf" key={`page-${bookPage}`} initial={{ opacity: .55, rotateY: bookDirection > 0 ? 78 : -78 }} animate={{ opacity: 1, rotateY: 0 }} exit={{ opacity: .4, rotateY: bookDirection > 0 ? -78 : 78 }} transition={{ duration: .62, ease: [0.22, 1, 0.36, 1] }} style={{ transformOrigin: bookDirection > 0 ? "left center" : "right center" }}>
                         <span className="book-page-kicker">0{bookPage} / 10 <i>·</i> {activeBookEntry.category}</span><h3>{activeBookEntry.name}</h3><p>{activeBookEntry.description}</p><strong>{activeBookEntry.price}</strong>{activeBookEntry.tag && <em>{activeBookEntry.tag}</em>}
                       </motion.div>
                     </AnimatePresence>
-                    <i className="page-click-hint">{bookPage === 10 ? "FIRST PAGE" : "NEXT PAGE"}</i>
                   </div>
                 </div>
-                <div className="book-controls"><span>PAGE {String(bookPage).padStart(2, "0")} <i>/</i> 10</span><span>CLICK LEFT OR RIGHT PAGE TO TURN</span></div>
+                <div className="book-controls"><button onClick={() => turnBook(-1)} aria-label={bookPage === 1 ? "Return to cover" : "Previous page"}><ArrowRight className="book-prev-icon" size={17} /><span>{bookPage === 1 ? "Cover" : "Previous"}</span></button><span>PAGE {String(bookPage).padStart(2, "0")} <i>/</i> 10</span><button onClick={() => turnBook(1)}><span>{bookPage === 10 ? "Return to cover" : "Turn the page"}</span><ArrowRight size={17} /></button></div>
               </motion.div>}
             </AnimatePresence>
           </div>
-          <p className="book-note">Click the cover to open. Turn the pages to explore the menu; after page ten, the book returns to page one.</p>
+          <p className="book-note">Turn each page to explore the ForkWave menu. The last page returns to the cover.</p>
         </section>
 
         <section className="booking section-light" id="booking">
@@ -348,7 +342,7 @@ function App() {
         </section>
 
         <section className="special section-dark">
-          <div className="special-card image-reveal"><div className="special-image"><img src={dishes[0].image} alt="Hand-folded dumplings with dipping sauce" loading="lazy" /></div><div className="special-copy"><span className="eyebrow"><i /> ONLY HERE, FOR A LITTLE WHILE</span><span className="special-label">TODAY'S SPECIAL</span><h2>Hand-folded<br /><em>dim sum.</em></h2><p>Steamed to order, made by hand, and best enjoyed around a full table.</p><strong>৳ 695 <small>/ serving</small></strong><a className="button button-lime" href={routePath("reservations")}>Save me a seat <ArrowRight size={16} /></a></div><div className="special-seal">FRESH<br />DAILY <span>✳</span></div></div>
+          <div className="special-card image-reveal"><div className="special-image"><img src={dishes[0].image} alt="Hand-folded dumplings with dipping sauce" loading="lazy" /></div><div className="special-copy"><span className="eyebrow"><i /> ONLY HERE, FOR A LITTLE WHILE</span><span className="special-label">TODAY'S SPECIAL</span><h2>Hand-folded<br /><em>dim sum.</em></h2><p>Steamed to order, made by hand, and best enjoyed around a full table.</p><strong>৳ 695 <small>/ serving</small></strong><a className="button button-lime" href="#booking">Save me a seat <ArrowRight size={16} /></a></div><div className="special-seal">FRESH<br />DAILY <span>✳</span></div></div>
           <div className="special-ribbon"><span>HAND-FOLDED <i>✳</i> WOK-FIRED <i>✳</i> MADE TO SHARE <i>✳</i></span><span>HAND-FOLDED <i>✳</i> WOK-FIRED <i>✳</i> MADE TO SHARE <i>✳</i></span></div>
         </section>
 
@@ -359,18 +353,18 @@ function App() {
 
         <section className="cooking" id="kitchen">
           <div className="cooking-frame"><div className="cooking-photo"><video ref={cookingVideoRef} className="cooking-video" muted loop playsInline preload="metadata" poster="/images/wok-flames-poster.webp" aria-label="Chef tossing food over a live wok flame"><source src="/videos/wok-flames.mp4" type="video/mp4" /></video></div></div><div className="cooking-overlay" />
-          <div className="cooking-content"><span className="eyebrow cooking-kicker"><i /> A LITTLE HEAT. A LOT OF HEART.</span><h2><span className="cooking-line-a">TWO STATIONS.</span><br /><em className="cooking-line-b">ONE KITCHEN.</em></h2><p className="cooking-description">One flame for the wok. One steady hand for every fold. Every plate leaves our kitchen with a little story in it.</p><a href={routePath("menu")} className="quiet-link cooking-cta">Meet the menu <ArrowRight size={15} /></a></div>
+          <div className="cooking-content"><span className="eyebrow cooking-kicker"><i /> A LITTLE HEAT. A LOT OF HEART.</span><h2><span className="cooking-line-a">TWO STATIONS.</span><br /><em className="cooking-line-b">ONE KITCHEN.</em></h2><p className="cooking-description">One flame for the wok. One steady hand for every fold. Every plate leaves our kitchen with a little story in it.</p><a href="#menu" className="quiet-link cooking-cta">Meet the menu <ArrowRight size={15} /></a></div>
           <div className="cooking-label"><span>FIRE / STEAM / SEASON</span><span>FORKWAVE KITCHEN FILM · 00:10</span></div>
         </section>
       </main>
 
       <footer className="site-footer" id="footer">
         <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 1440 180" preserveAspectRatio="none"><path d="M0,100 C180,15 260,155 440,90 S710,15 900,90 S1200,150 1440,45" /><path d="M0,125 C180,40 260,180 440,115 S710,40 900,115 S1200,175 1440,70" /><path d="M0,150 C180,65 260,205 440,140 S710,65 900,140 S1200,200 1440,95" /></svg></div>
-        <div className="footer-main"><div className="footer-brand-col"><a className="brand footer-brand" href="/"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a><p>Ride the wave.<br />Taste the extraordinary.</p><span className="footer-social"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17} /></a><a href="https://www.facebook.com/forkwave" aria-label="Facebook">f</a></span></div>
-          <div className="footer-column"><span className="eyebrow">EXPLORE</span><a href={routePath("menu")}>The menu</a><a href={routePath("experience")}>The experience</a><a href={routePath("gallery")}>Gallery</a><a href={routePath("reservations")}>Reserve a table</a></div>
+        <div className="footer-main"><div className="footer-brand-col"><a className="brand footer-brand" href="#home"><span className="brand-symbol">F<span>W</span></span><span>ForkWave<i>.</i></span></a><p>Ride the wave.<br />Taste the extraordinary.</p><span className="footer-social"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17} /></a><a href="https://www.facebook.com/forkwave" aria-label="Facebook">f</a></span></div>
+          <div className="footer-column"><span className="eyebrow">EXPLORE</span><a href="#menu">The menu</a><a href="#dining">Our space</a><a href="#digital-menu">Digital menu</a><a href="#booking">Book a table</a></div>
           <div className="footer-column"><span className="eyebrow">COME FIND US</span><p><MapPin size={15} /> Plot 33, Road 15,<br />Rabindra Sarani, Dhaka 1230</p><p><Phone size={14} /> +880 1301-448866</p></div>
-          <div className="footer-column"><span className="eyebrow">WHEN WE'RE HERE</span><p>Every day<br />12:00 PM — 11:00 PM</p><a href={routePath("reservations")} className="footer-reserve">Find your table <ArrowUpRight size={14} /></a></div>
-        </div><div className="footer-bottom"><span>© 2026 FORKWAVE. ALL RIGHTS RESERVED.</span><span>MADE FOR GOOD TIMES IN DHAKA.</span><a href="/">BACK TO TOP ↑</a></div>
+          <div className="footer-column"><span className="eyebrow">WHEN WE'RE HERE</span><p>Every day<br />12:00 PM — 11:00 PM</p><a href="#booking" className="footer-reserve">Find your table <ArrowUpRight size={14} /></a></div>
+        </div><div className="footer-bottom"><span>© 2026 FORKWAVE. ALL RIGHTS RESERVED.</span><span>MADE FOR GOOD TIMES IN DHAKA.</span><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );
